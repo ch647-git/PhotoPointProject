@@ -7,9 +7,14 @@ namespace PhotoPoint.Services
     {
 
 
-        public class OrderService
+        public class OrderService:IOrderService
         {
-            private readonly OrderRepository _repository = new();
+            private readonly IOrderRepository _repository;
+
+            public OrderService(IOrderRepository repository)
+            {
+                _repository = repository;
+            }
 
             public dynamic GetOrdersWithProducts()
             {

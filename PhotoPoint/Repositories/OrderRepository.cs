@@ -3,9 +3,14 @@ using PhotoPoint.Data;
 
 namespace PhotoPoint.Repositories
 {
-    public class OrderRepository
+    public class OrderRepository:IProductRepository
     {
-        PhotoContext context = PhotoContextFactory.CreateContext();
+        private readonly PhotoContext _context;
+
+        public OrderRepository(PhotoContext context)
+        {
+            _context = context;
+        }
         public dynamic GetOrdersWithProducts()
         {
             var orderTags = context.Orders
